@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "btc-testnet"
+    static_configs:
+      - targets: ["172.31.142.115:9332"]
+
