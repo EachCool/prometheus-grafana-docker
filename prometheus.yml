@@ -6,3 +6,19 @@ scrape_configs:
     static_configs:
       - targets: ["172.31.142.115:9332"]
 
+  - job_name: 'geth-sepolia'
+    static_configs:
+      - targets: ['172.31.142.115:6060']
+    metrics_path: /debug/metrics/prometheus   
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: geth-sepolia
+
+  - job_name: 'lighthouse-sepolia'
+    static_configs:
+      - targets: ['172.31.142.115:8008']  
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: lighthouse-sepolia

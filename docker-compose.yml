@@ -1,28 +1,33 @@
-version: "3"
+version: "3.8"
 
 services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
-    volumes:
-      - ./prometheus-data:/prometheus
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-      - /etc/localtime:/etc/localtime:ro
     ports:
       - "9090:9090"
     restart: unless-stopped
+    volumes:
+      - prometheus-data:/prometheus       
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - /etc/localtime:/etc/localtime:ro
 
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
-    volumes:
-      - ./grafana-data:/var/lib/grafana
-      - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
     restart: unless-stopped
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=grafana
     depends_on: 
       - prometheus
+    volumes:
+      - grafana-data:/var/lib/grafana   
+      - /etc/localtime:/etc/localtime:ro
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
